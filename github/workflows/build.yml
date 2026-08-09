@@ -1,0 +1,30 @@
+name: Build Falcon VPN APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Create Output
+        run: |
+          mkdir -p output
+          echo "FalconVPN App Build" > output/FalconVPN.txt
+
+      - name: Upload Output
+        uses: actions/upload-artifact@v3
+        with:
+          name: FalconVPN-App
+          path: output/
