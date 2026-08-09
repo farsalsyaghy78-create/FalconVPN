@@ -8,23 +8,25 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout Code
+      - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Setup Java
+      - name: Set up JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Create Output
+      - name: Create output file
         run: |
-          mkdir -p output
-          echo "FalconVPN App Build" > output/FalconVPN.txt
+          mkdir output
+          echo "FalconVPN Build Success" > output/info.txt
 
-      - name: Upload Output
+      - name: Upload artifact
         uses: actions/upload-artifact@v3
         with:
           name: FalconVPN-App
           path: output/
+
